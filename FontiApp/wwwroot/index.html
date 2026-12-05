@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fonti - خطي</title>
+  <link rel="icon" type="image/svg+xml" href="fonti.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ExodeUI-inspired living ambient backdrop so Liquid Glass surfaces refract color -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="orb orb-coral"></div>
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-yellow"></div>
+    <div class="orb orb-green"></div>
+  </div>
+
+  <!-- Floating Liquid Glass Navigation Cluster -->
+  <header class="nav-cluster">
+    <div class="glass-pill brand-pill">
+      <img src="fonti.svg" alt="Fonti Logo" class="logo-img" />
+      <div class="brand-text">
+        <h1>Fonti <span class="ar-brand">خطي</span></h1>
+        <p id="statsSubtitle" class="subtitle">Loading FOSS catalog...</p>
+      </div>
+    </div>
+
+    <!-- ExodeUI Liquid Glass Tab Bar -->
+    <nav class="glass-pill tab-bar" role="tablist" aria-label="Font Script Filter">
+      <button class="tab-item active" data-script="all" role="tab">
+        <span>All</span>
+      </button>
+      <button class="tab-item" data-script="ar" role="tab">
+        <span>العربية</span>
+        <span id="arCount" class="tab-badge">0</span>
+      </button>
+      <button class="tab-item" data-script="en" role="tab">
+        <span>English</span>
+        <span id="enCount" class="tab-badge">0</span>
+      </button>
+      <button class="tab-item" data-script="installed" role="tab">
+        <span>Installed</span>
+        <span id="installedCount" class="tab-badge">0</span>
+      </button>
+    </nav>
+
+    <!-- ExodeUI Detached Circular Glass Action Buttons -->
+    <div class="round-actions">
+      <button id="openFolderBtn" class="glass-circle" title="Open Windows Fonts Folder" aria-label="Open Windows Fonts Folder">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+        </svg>
+      </button>
+      <button id="themeBtn" class="glass-circle" title="Switch Light / Dark Liquid Glass" aria-label="Toggle theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Liquid Glass Controls Dock -->
+  <section class="controls-dock">
+    <!-- ExodeUI Search Bar Capsule + Detached Clear Circle -->
+    <div class="search-cluster">
+      <div class="glass-pill input-capsule">
+        <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Search 4,000+ Arabic & English fonts (Cairo, Inter, Amiri)..." autocomplete="off" />
+      </div>
+      <button id="clearSearchBtn" class="glass-circle sm hidden" title="Clear search" aria-label="Clear search">✕</button>
+    </div>
+
+    <!-- Live Preview Text Capsule -->
+    <div class="glass-pill input-capsule preview-capsule">
+      <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
+      </svg>
+      <input id="previewInput" type="text" placeholder="Type custom Arabic or English preview text..." />
+    </div>
+
+    <!-- ExodeUI Segmented Control for Categories -->
+    <div class="glass-pill segmented-control" id="categorySegments" role="group" aria-label="Font Category">
+      <button class="seg-btn active" data-cat="all">All</button>
+      <button class="seg-btn" data-cat="sans-serif">Sans</button>
+      <button class="seg-btn" data-cat="serif">Serif</button>
+      <button class="seg-btn" data-cat="display">Display</button>
+      <button class="seg-btn" data-cat="handwriting">Hand</button>
+      <button class="seg-btn" data-cat="monospace">Mono</button>
+    </div>
+
+    <!-- ExodeUI Liquid Glass Slider Capsule -->
+    <div class="glass-pill slider-capsule">
+      <span class="slider-glyph">Aa</span>
+      <input id="sizeSlider" type="range" min="18" max="64" value="32" aria-label="Preview font size" />
+      <span id="sizeVal" class="slider-readout">32px</span>
+    </div>
+  </section>
+
+  <!-- Main Font Grid -->
+  <main class="main-content">
+    <div class="results-strip">
+      <span id="resultsCount" class="glass-micro-pill">0 font families</span>
+      <span class="glass-micro-pill subtle">100% Verified FOSS • 1-Click Direct Windows Install</span>
+    </div>
+
+    <div id="fontGrid" class="font-grid"></div>
+    <div id="loadSentinel" class="sentinel"></div>
+  </main>
+
+  <!-- ExodeUI Liquid Glass Alert / Sheet Modal for Variants -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Font Family</h2>
+          <p id="modalMeta" class="subtitle"></p>
+        </div>
+        <button id="modalCloseBtn" class="glass-circle sm" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-toolbar">
+        <button id="modalInstallAllBtn" class="capsule-btn blue">Install All Variants</button>
+        <button id="modalDownloadAllBtn" class="capsule-btn neutral">Download All (.ttf)</button>
+        <button id="modalUninstallAllBtn" class="capsule-btn danger hidden">Uninstall Family</button>
+      </div>
+
+      <div id="modalVariantsList" class="variants-list"></div>
+    </div>
+  </div>
+
+  <!-- Floating Liquid Glass Notification Toasts -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

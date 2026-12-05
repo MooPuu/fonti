@@ -1,0 +1,20 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Release output & intermediate packaging payloads
+dist/
+FontiApp/Assets/wwwroot.zip
+FontiSetup/Payload/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS files
+Thumbs.db
+.DS_Store

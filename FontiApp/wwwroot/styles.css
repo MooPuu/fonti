@@ -1,0 +1,879 @@
+/* ==========================================================================
+   Fonti - خطي | ExodeUI Liquid Glass (iOS 26) Design System
+   ========================================================================== */
+
+:root {
+  /* Light Liquid Glass (ExodeUI Signature Palette) */
+  --stage-bg: #f5ede0;
+  --ink: #0c0d12;
+  --ink-secondary: rgba(12, 13, 18, 0.62);
+  --ink-muted: rgba(12, 13, 18, 0.45);
+
+  --glass-bg: rgba(255, 255, 255, 0.46);
+  --glass-bg-strong: rgba(255, 255, 255, 0.68);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.32);
+  --glass-well: rgba(255, 255, 255, 0.56);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-outer: rgba(15, 23, 42, 0.08);
+  --glass-specular: inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+                    inset 0 -1px 2px rgba(255, 255, 255, 0.42);
+  --glass-shadow: 0 12px 34px rgba(15, 23, 42, 0.11),
+                  0 2px 6px rgba(15, 23, 42, 0.06);
+  --glass-shadow-hover: 0 18px 42px rgba(15, 23, 42, 0.16),
+                        0 4px 10px rgba(15, 23, 42, 0.08);
+
+  --active-pill-bg: rgba(255, 255, 255, 0.88);
+  --active-pill-shadow: 0 4px 14px rgba(0, 0, 0, 0.09),
+                        inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  --ios-blue: #007aff;
+  --ios-blue-glass: rgba(0, 122, 255, 0.84);
+  --ios-blue-hover: rgba(0, 110, 235, 0.94);
+  --ios-green: #28b94c;
+  --ios-green-glass: rgba(52, 199, 89, 0.22);
+  --ios-red: #ff3b30;
+  --ios-red-glass: rgba(255, 59, 48, 0.18);
+  --ios-violet: #7b3fe4;
+  --ios-coral: #ff4d29;
+
+  --slider-track: rgba(12, 13, 18, 0.15);
+  --slider-fill: #111216;
+  --orb-opacity: 0.72;
+}
+
+[data-theme="dark"] {
+  --stage-bg: #0b0e17;
+  --ink: #f4f6fb;
+  --ink-secondary: rgba(244, 246, 251, 0.7);
+  --ink-muted: rgba(244, 246, 251, 0.46);
+
+  --glass-bg: rgba(24, 28, 42, 0.54);
+  --glass-bg-strong: rgba(30, 35, 52, 0.76);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.08);
+  --glass-well: rgba(10, 13, 22, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-border-outer: rgba(0, 0, 0, 0.35);
+  --glass-specular: inset 0 1px 1px rgba(255, 255, 255, 0.28),
+                    inset 0 -1px 2px rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 14px 38px rgba(0, 0, 0, 0.42),
+                  0 2px 8px rgba(0, 0, 0, 0.24);
+  --glass-shadow-hover: 0 20px 46px rgba(0, 0, 0, 0.52),
+                        0 4px 12px rgba(0, 0, 0, 0.3);
+
+  --active-pill-bg: rgba(255, 255, 255, 0.18);
+  --active-pill-shadow: 0 4px 14px rgba(0, 0, 0, 0.28),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+
+  --ios-blue: #0a84ff;
+  --ios-blue-glass: rgba(10, 132, 255, 0.85);
+  --ios-blue-hover: rgba(30, 144, 255, 0.96);
+  --ios-green: #30d158;
+  --ios-green-glass: rgba(48, 209, 88, 0.22);
+  --ios-red: #ff453a;
+  --ios-red-glass: rgba(255, 69, 58, 0.22);
+
+  --slider-track: rgba(255, 255, 255, 0.2);
+  --slider-fill: #ffffff;
+  --orb-opacity: 0.42;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  background: var(--stage-bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-y: scroll;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.35s ease, color 0.25s ease;
+}
+
+/* ==========================================================================
+   Living ExodeUI Ambient Backdrop (Refracts through all Liquid Glass layers)
+   ========================================================================== */
+.ambient-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: var(--orb-opacity);
+  filter: blur(48px);
+  will-change: transform;
+  animation: orbDrift 24s ease-in-out infinite alternate;
+}
+
+.orb-coral {
+  width: 520px;
+  height: 520px;
+  background: #ff4d29;
+  top: -150px;
+  left: -120px;
+  animation-duration: 26s;
+}
+
+.orb-violet {
+  width: 560px;
+  height: 560px;
+  background: #7b3fe4;
+  top: -140px;
+  right: -110px;
+  animation-duration: 30s;
+  animation-delay: -6s;
+}
+
+.orb-blue {
+  width: 600px;
+  height: 600px;
+  background: #007aff;
+  bottom: -220px;
+  right: 8%;
+  animation-duration: 28s;
+  animation-delay: -11s;
+}
+
+.orb-yellow {
+  width: 420px;
+  height: 420px;
+  background: #ffd60a;
+  bottom: -140px;
+  left: 4%;
+  animation-duration: 22s;
+  animation-delay: -4s;
+}
+
+.orb-green {
+  width: 340px;
+  height: 340px;
+  background: #34c759;
+  bottom: -120px;
+  left: 44%;
+  animation-duration: 32s;
+  animation-delay: -9s;
+}
+
+@keyframes orbDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(32px, 24px) scale(1.06); }
+  100% { transform: translate(-24px, -18px) scale(0.96); }
+}
+
+/* ==========================================================================
+   Core Liquid Glass Primitives
+   ========================================================================== */
+.glass-pill {
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  border-radius: 9999px;
+}
+
+.glass-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.glass-circle.sm {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+
+.glass-circle:hover:not(:disabled) {
+  background: var(--glass-bg-strong);
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: var(--glass-specular), var(--glass-shadow-hover);
+}
+
+.glass-circle:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   Top Floating Navigation Cluster (ExodeUI Tab Bar + Round Actions)
+   ========================================================================== */
+.nav-cluster {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 24px 8px;
+  max-width: 1560px;
+  margin: 0 auto;
+}
+
+.brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 18px 6px 8px;
+}
+
+.logo-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.22));
+}
+
+.brand-text h1 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.ar-brand {
+  color: var(--ios-blue);
+  margin-left: 3px;
+}
+
+.subtitle {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+}
+
+.tab-item {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tab-item:hover {
+  color: var(--ink);
+}
+
+.tab-item.active {
+  background: var(--active-pill-bg);
+  color: var(--ios-blue);
+  box-shadow: var(--active-pill-shadow);
+}
+
+.tab-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: rgba(0, 122, 255, 0.12);
+  color: inherit;
+}
+
+.round-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Controls Dock (Search Capsule, Preview Capsule, Segmented Control, Slider)
+   ========================================================================== */
+.controls-dock {
+  position: sticky;
+  top: 66px;
+  z-index: 35;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 24px 12px;
+  max-width: 1560px;
+  margin: 0 auto;
+}
+
+.search-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1.15 1 250px;
+}
+
+.input-capsule {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 15px;
+  height: 42px;
+  width: 100%;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.input-capsule:focus-within {
+  background: var(--glass-bg-strong);
+  box-shadow: var(--glass-specular), 0 0 0 2.5px rgba(0, 122, 255, 0.35), var(--glass-shadow);
+}
+
+.preview-capsule {
+  flex: 1.35 1 270px;
+}
+
+.input-icon {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.input-capsule input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13.5px;
+  outline: none;
+  font-family: inherit;
+}
+
+.input-capsule input::placeholder {
+  color: var(--ink-muted);
+}
+
+/* ExodeUI Segmented Control */
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  height: 42px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 0 12px;
+  height: 32px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.seg-btn:hover {
+  color: var(--ink);
+}
+
+.seg-btn.active {
+  background: var(--active-pill-bg);
+  color: var(--ink);
+  box-shadow: var(--active-pill-shadow);
+}
+
+/* ExodeUI Slider Capsule */
+.slider-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.slider-glyph {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.slider-readout {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 96px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--slider-track);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22), 0 1px 2px rgba(0, 0, 0, 0.12);
+  cursor: grab;
+  transition: transform 0.14s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Main Content & Liquid Glass Font Cards
+   ========================================================================== */
+.main-content {
+  position: relative;
+  z-index: 10;
+  padding: 6px 24px 56px;
+  max-width: 1560px;
+  margin: 0 auto;
+}
+
+.results-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.glass-micro-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 5px 13px;
+  border-radius: 9999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+}
+
+.glass-micro-pill.subtle {
+  color: var(--ink-muted);
+}
+
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
+  gap: 18px;
+}
+
+.font-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 18px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.font-card:hover {
+  background: var(--glass-bg-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--glass-specular), var(--glass-shadow-hover);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.font-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2.5px 9px;
+  border-radius: 9999px;
+  background: var(--glass-bg-subtle);
+  color: var(--ink-secondary);
+  border: 1px solid var(--glass-border);
+}
+
+.badge.ar {
+  color: var(--ios-violet);
+  background: rgba(123, 63, 228, 0.12);
+  border-color: rgba(123, 63, 228, 0.26);
+}
+
+[data-theme="dark"] .badge.ar {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.2);
+}
+
+.badge.installed {
+  color: var(--ios-green);
+  background: var(--ios-green-glass);
+  border-color: rgba(52, 199, 89, 0.42);
+}
+
+.preview-box {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--glass-well);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+  color: var(--ink);
+  overflow: hidden;
+  line-height: 1.48;
+  word-break: break-word;
+  transition: opacity 0.2s ease;
+}
+
+[data-theme="dark"] .preview-box {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.preview-box.loading {
+  opacity: 0.42;
+}
+
+.preview-box.rtl {
+  direction: rtl;
+  text-align: right;
+  justify-content: flex-start;
+}
+
+/* ==========================================================================
+   ExodeUI Capsule Buttons & Card Action Row
+   ========================================================================== */
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+button {
+  font-family: inherit;
+}
+
+.capsule-btn {
+  border-radius: 9999px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+.capsule-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.capsule-btn.blue {
+  flex: 1;
+  background: var(--ios-blue-glass);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+              0 6px 18px rgba(0, 122, 255, 0.28);
+}
+
+.capsule-btn.blue:hover:not(:disabled) {
+  background: var(--ios-blue-hover);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+              0 8px 22px rgba(0, 122, 255, 0.38);
+}
+
+.capsule-btn.installed {
+  flex: 1;
+  background: var(--ios-green-glass);
+  color: var(--ios-green);
+  border: 1px solid rgba(52, 199, 89, 0.45);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.capsule-btn.installed:hover:not(:disabled) {
+  background: var(--ios-red-glass);
+  color: var(--ios-red);
+  border-color: rgba(255, 59, 48, 0.48);
+}
+
+.capsule-btn.neutral {
+  background: var(--glass-bg-strong);
+  color: var(--ink);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.capsule-btn.neutral:hover:not(:disabled) {
+  background: var(--active-pill-bg);
+}
+
+.capsule-btn.danger {
+  background: var(--ios-red-glass);
+  color: var(--ios-red);
+  border: 1px solid rgba(255, 59, 48, 0.45);
+}
+
+.capsule-btn.danger:hover:not(:disabled) {
+  background: var(--ios-red);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.sentinel {
+  height: 60px;
+}
+
+/* ==========================================================================
+   ExodeUI Liquid Glass Alert / Sheet Modal (28px concentric radius)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(12, 15, 24, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.glass-modal {
+  width: min(760px, 100%);
+  max-height: 84vh;
+  border-radius: 28px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(36px) saturate(200%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), 0 28px 70px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 22px 14px;
+}
+
+.modal-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.modal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 22px 16px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.modal-toolbar .capsule-btn.blue {
+  flex: 0 0 auto;
+}
+
+.variants-list {
+  padding: 16px 22px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.variant-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--glass-well);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.variant-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.variant-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 4px;
+}
+
+.variant-preview {
+  font-size: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+
+.variant-preview.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.variant-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.variant-actions .capsule-btn {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  font-size: 12.5px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Floating Liquid Glass Notification Toasts (iOS 26 Lock Screen Pill)
+   ========================================================================== */
+.toast-stack {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  color: var(--ink);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), 0 14px 36px rgba(0, 0, 0, 0.18);
+  padding: 12px 18px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 380px;
+  animation: toastIn 0.22s ease;
+}
+
+.toast::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ios-blue);
+  flex-shrink: 0;
+}
+
+.toast.success::before {
+  background: var(--ios-green);
+}
+
+.toast.error::before {
+  background: var(--ios-red);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
