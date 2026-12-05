@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ExodeUI-inspired living ambient backdrop so Liquid Glass surfaces refract color -->
+  <!-- Living ExodeUI Ambient Backdrop -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="orb orb-coral"></div>
     <div class="orb orb-violet"></div>
@@ -17,44 +17,57 @@
     <div class="orb orb-green"></div>
   </div>
 
+  <!-- Drag & Drop Local Font Overlay (Feature 8) -->
+  <div id="dropOverlay" class="drop-overlay hidden">
+    <div class="glass-modal drop-box">
+      <img src="fonti.svg" alt="Fonti" class="logo-img lg" />
+      <h2 data-i18n="dropTitle">Drop .TTF / .OTF / .WOFF2 Font File</h2>
+      <p class="subtitle" data-i18n="dropSub">Preview immediately and install directly to Windows in 1 click</p>
+    </div>
+  </div>
+
   <!-- Floating Liquid Glass Navigation Cluster -->
   <header class="nav-cluster">
     <div class="glass-pill brand-pill">
       <img src="fonti.svg" alt="Fonti Logo" class="logo-img" />
       <div class="brand-text">
         <h1>Fonti <span class="ar-brand">خطي</span></h1>
-        <p id="statsSubtitle" class="subtitle">Loading FOSS catalog...</p>
+        <p id="statsSubtitle" class="subtitle">Loading catalog...</p>
       </div>
     </div>
 
     <!-- ExodeUI Liquid Glass Tab Bar -->
     <nav class="glass-pill tab-bar" role="tablist" aria-label="Font Script Filter">
       <button class="tab-item active" data-script="all" role="tab">
-        <span>All</span>
+        <span data-i18n="tabAll">All</span>
       </button>
       <button class="tab-item" data-script="ar" role="tab">
         <span>العربية</span>
         <span id="arCount" class="tab-badge">0</span>
       </button>
       <button class="tab-item" data-script="en" role="tab">
-        <span>English</span>
+        <span data-i18n="tabEn">English</span>
         <span id="enCount" class="tab-badge">0</span>
       </button>
+      <button class="tab-item" data-script="favorites" role="tab">
+        <span data-i18n="tabFav">Favorites</span>
+        <span id="favCount" class="tab-badge">0</span>
+      </button>
       <button class="tab-item" data-script="installed" role="tab">
-        <span>Installed</span>
+        <span data-i18n="tabInst">Installed</span>
         <span id="installedCount" class="tab-badge">0</span>
       </button>
     </nav>
 
-    <!-- ExodeUI Detached Circular Glass Action Buttons -->
+    <!-- Detached Circular Liquid Glass Utility Buttons -->
     <div class="round-actions">
-      <button id="openFolderBtn" class="glass-circle" title="Open Windows Fonts Folder" aria-label="Open Windows Fonts Folder">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
-        </svg>
-      </button>
-      <button id="themeBtn" class="glass-circle" title="Switch Light / Dark Liquid Glass" aria-label="Toggle theme">
-        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button id="cmdBtn" class="glass-circle" title="Command Palette (Ctrl+K)" aria-label="Command Palette">⌘</button>
+      <button id="pairingBtn" class="glass-circle" title="Font Pairing Studio" aria-label="Font Pairing Studio">Aa</button>
+      <button id="collectionsBtn" class="glass-circle" title="Collections & Packs" aria-label="Collections">★</button>
+      <button id="settingsBtn" class="glass-circle" title="History, Backup, Cache & Updates" aria-label="Settings & History">⚙</button>
+      <button id="langBtn" class="glass-circle" title="Switch UI Language (EN / العربية)" aria-label="Language">ع</button>
+      <button id="themeBtn" class="glass-circle" title="Light / Dark Liquid Glass" aria-label="Toggle theme">
+        <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
@@ -63,28 +76,31 @@
 
   <!-- Floating Liquid Glass Controls Dock -->
   <section class="controls-dock">
-    <!-- ExodeUI Search Bar Capsule + Detached Clear Circle -->
     <div class="search-cluster">
       <div class="glass-pill input-capsule">
-        <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
-        <input id="searchInput" type="text" placeholder="Search 4,000+ Arabic & English fonts (Cairo, Inter, Amiri)..." autocomplete="off" />
+        <input id="searchInput" type="text" placeholder="Search 4,000+ Arabic & English fonts... (Ctrl+K)" autocomplete="off" />
       </div>
       <button id="clearSearchBtn" class="glass-circle sm hidden" title="Clear search" aria-label="Clear search">✕</button>
     </div>
 
-    <!-- Live Preview Text Capsule -->
     <div class="glass-pill input-capsule preview-capsule">
-      <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
-      </svg>
-      <input id="previewInput" type="text" placeholder="Type custom Arabic or English preview text..." />
+      <input id="previewInput" type="text" placeholder="Type custom preview text..." />
+      <select id="templateSelect" class="inline-select" title="Preview Template">
+        <option value="default">Default</option>
+        <option value="headline">Headline</option>
+        <option value="paragraph">Paragraph</option>
+        <option value="poster">Poster</option>
+        <option value="button">UI Button</option>
+        <option value="quran">التشكيل / Quran</option>
+        <option value="code">Code</option>
+      </select>
     </div>
 
-    <!-- ExodeUI Segmented Control for Categories -->
     <div class="glass-pill segmented-control" id="categorySegments" role="group" aria-label="Font Category">
-      <button class="seg-btn active" data-cat="all">All</button>
+      <button class="seg-btn active" data-cat="all" data-i18n="catAll">All</button>
       <button class="seg-btn" data-cat="sans-serif">Sans</button>
       <button class="seg-btn" data-cat="serif">Serif</button>
       <button class="seg-btn" data-cat="display">Display</button>
@@ -92,28 +108,111 @@
       <button class="seg-btn" data-cat="monospace">Mono</button>
     </div>
 
-    <!-- ExodeUI Liquid Glass Slider Capsule -->
+    <div class="glass-pill select-capsule">
+      <select id="sortSelect" aria-label="Sort Fonts">
+        <option value="az">A–Z</option>
+        <option value="popular">Popular / Featured</option>
+        <option value="variants">Most Variants</option>
+        <option value="foss">Verified FOSS Only</option>
+      </select>
+    </div>
+
     <div class="glass-pill slider-capsule">
       <span class="slider-glyph">Aa</span>
       <input id="sizeSlider" type="range" min="18" max="64" value="32" aria-label="Preview font size" />
       <span id="sizeVal" class="slider-readout">32px</span>
+    </div>
+
+    <button id="playgroundToggleBtn" class="glass-circle sm" title="Typography Playground & WCAG Contrast" aria-label="Playground">🎛</button>
+  </section>
+
+  <!-- Arabic Calligraphy Style Sub-Filters (Feature 6 — visible on Arabic tab) -->
+  <section id="arabicStyleBar" class="subfilter-bar hidden">
+    <div class="glass-pill segmented-control scroll-x">
+      <button class="ar-style-btn active" data-arstyle="all">الكل All Arabic</button>
+      <button class="ar-style-btn" data-arstyle="naskh">نسخ Naskh</button>
+      <button class="ar-style-btn" data-arstyle="kufi">كوفي Kufi</button>
+      <button class="ar-style-btn" data-arstyle="ruqaa">رقعة Ruq'ah</button>
+      <button class="ar-style-btn" data-arstyle="thuluth">ثلث Thuluth</button>
+      <button class="ar-style-btn" data-arstyle="diwani">ديواني Diwani</button>
+      <button class="ar-style-btn" data-arstyle="nastaliq">نستعليق Nastaliq</button>
+      <button class="ar-style-btn" data-arstyle="quran">مصحف Quran</button>
+      <button class="ar-style-btn" data-arstyle="modern">حديث Modern UI</button>
+    </div>
+  </section>
+
+  <!-- Collapsible Typography Playground & WCAG Contrast Bar (Features 4 & 13) -->
+  <section id="playgroundBar" class="playground-bar hidden">
+    <div class="glass-pill playground-inner">
+      <label class="pg-item">
+        <span>Weight</span>
+        <input id="pgWeight" type="range" min="100" max="900" step="100" value="400" />
+        <strong id="pgWeightVal">400</strong>
+      </label>
+      <label class="pg-item">
+        <span>Line</span>
+        <input id="pgLineHeight" type="range" min="1.0" max="2.4" step="0.05" value="1.45" />
+        <strong id="pgLineVal">1.45</strong>
+      </label>
+      <label class="pg-item">
+        <span>Spacing</span>
+        <input id="pgSpacing" type="range" min="-2" max="10" step="0.5" value="0" />
+        <strong id="pgSpacingVal">0px</strong>
+      </label>
+      <div class="pg-group">
+        <button class="pg-chip active" data-align="auto">Auto</button>
+        <button class="pg-chip" data-align="left">Left</button>
+        <button class="pg-chip" data-align="center">Center</button>
+        <button class="pg-chip" data-align="right">Right</button>
+      </div>
+      <div class="pg-group">
+        <button class="pg-case active" data-case="none">Aa</button>
+        <button class="pg-case" data-case="uppercase">AA</button>
+        <button class="pg-case" data-case="lowercase">aa</button>
+      </div>
+      <div class="pg-colors">
+        <label title="Text Color"><span>Txt</span><input id="pgTextColor" type="color" value="#0c0d12" /></label>
+        <label title="Background Color"><span>Bg</span><input id="pgBgColor" type="color" value="#ffffff" /></label>
+        <span id="wcagBadge" class="wcag-badge pass">WCAG AAA • 19.3:1</span>
+        <button id="pgResetBtn" class="pg-chip" title="Reset Playground">Reset</button>
+      </div>
     </div>
   </section>
 
   <!-- Main Font Grid -->
   <main class="main-content">
     <div class="results-strip">
-      <span id="resultsCount" class="glass-micro-pill">0 font families</span>
-      <span class="glass-micro-pill subtle">100% Verified FOSS • 1-Click Direct Windows Install</span>
+      <div class="strip-left">
+        <span id="resultsCount" class="glass-micro-pill">0 font families</span>
+        <span id="similarBanner" class="glass-micro-pill accent hidden">
+          <span id="similarText">Similar to ...</span>
+          <button id="clearSimilarBtn" class="inline-x">✕</button>
+        </span>
+      </div>
+      <div class="strip-right">
+        <button id="openFolderBtn" class="glass-micro-pill clickable">📁 Windows Fonts</button>
+        <span class="glass-micro-pill subtle">Drag &amp; drop any .ttf/.otf to preview &amp; install</span>
+      </div>
     </div>
 
     <div id="fontGrid" class="font-grid"></div>
     <div id="loadSentinel" class="sentinel"></div>
   </main>
 
-  <!-- ExodeUI Liquid Glass Alert / Sheet Modal for Variants -->
+  <!-- Floating Batch Selection Bar (Feature 5) -->
+  <div id="batchBar" class="batch-bar hidden">
+    <div class="glass-pill batch-inner">
+      <strong id="batchCountText">0 selected</strong>
+      <button id="batchInstallBtn" class="capsule-btn blue sm">Install Selected</button>
+      <button id="batchDownloadBtn" class="capsule-btn neutral sm">Download Selected</button>
+      <button id="batchAddColBtn" class="capsule-btn neutral sm">+ Collection</button>
+      <button id="batchClearBtn" class="glass-circle sm" title="Clear selection">✕</button>
+    </div>
+  </div>
+
+  <!-- 1. Font Detail Modal: Variants + Variable Axes + Glyphs/Tashkeel + CSS & PNG Export (Features 3, 7, 10, 11) -->
   <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="glass-modal">
+    <div class="glass-modal wide">
       <div class="modal-header">
         <div>
           <h2 id="modalTitle">Font Family</h2>
@@ -122,19 +221,222 @@
         <button id="modalCloseBtn" class="glass-circle sm" aria-label="Close">✕</button>
       </div>
 
-      <div class="modal-toolbar">
-        <button id="modalInstallAllBtn" class="capsule-btn blue">Install All Variants</button>
-        <button id="modalDownloadAllBtn" class="capsule-btn neutral">Download All (.ttf)</button>
-        <button id="modalUninstallAllBtn" class="capsule-btn danger hidden">Uninstall Family</button>
+      <div class="modal-tabs">
+        <div class="glass-pill segmented-control">
+          <button class="modal-tab active" data-mtab="variants">Variants &amp; Axes</button>
+          <button class="modal-tab" data-mtab="glyphs">Glyphs &amp; التشكيل</button>
+          <button class="modal-tab" data-mtab="export">CSS &amp; Transparent PNG</button>
+        </div>
       </div>
 
-      <div id="modalVariantsList" class="variants-list"></div>
+      <!-- Tab 1: Variants + Variable Axes -->
+      <div id="mtab-variants" class="modal-pane">
+        <div class="modal-toolbar">
+          <button id="modalInstallAllBtn" class="capsule-btn blue">Install All Variants</button>
+          <button id="modalDownloadAllBtn" class="capsule-btn neutral">Download All (.ttf)</button>
+          <button id="modalPinOfflineBtn" class="capsule-btn neutral">Pin Offline</button>
+          <button id="modalUninstallAllBtn" class="capsule-btn danger hidden">Uninstall Family</button>
+        </div>
+
+        <!-- Variable Font Axes (Feature 10) -->
+        <div id="variableAxesBox" class="var-axes-box hidden">
+          <div class="var-axes-head"><strong>Variable Font Live Axes</strong><span class="badge ar">Live</span></div>
+          <div class="var-axes-sliders">
+            <label>Weight (wght) <input id="axisWght" type="range" min="100" max="900" value="400" /><span id="axisWghtVal">400</span></label>
+            <label>Width (wdth) <input id="axisWdth" type="range" min="75" max="125" value="100" /><span id="axisWdthVal">100%</span></label>
+            <label>Slant (slnt) <input id="axisSlnt" type="range" min="-12" max="0" value="0" /><span id="axisSlntVal">0</span></label>
+          </div>
+          <div id="varAxisPreview" class="var-axis-preview">خطي — Variable Font Live Preview 12345</div>
+        </div>
+
+        <div id="modalVariantsList" class="variants-list"></div>
+      </div>
+
+      <!-- Tab 2: Glyphs & Arabic Tashkeel Inspector (Feature 3) -->
+      <div id="mtab-glyphs" class="modal-pane hidden">
+        <div class="tashkeel-box">
+          <div class="tashkeel-title">Arabic Diacritics (التشكيل والحركات) &amp; Numerals Test</div>
+          <div id="tashkeelPreview" class="tashkeel-preview" dir="rtl">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ — إِنَّ الْخَطَّ الْعَرَبِيَّ جَمَالٌ وَإِبْدَاعٌ • ٠١٢٣٤٥٦٧٨٩ | 0123456789
+          </div>
+        </div>
+        <div id="glyphGrid" class="glyph-grid"></div>
+      </div>
+
+      <!-- Tab 3: CSS Snippets & Transparent PNG Exporter (Features 7 & 11) -->
+      <div id="mtab-export" class="modal-pane hidden">
+        <div class="export-section">
+          <div class="export-head">
+            <strong>Developer CSS / @font-face Snippet</strong>
+            <button id="copyCssBtn" class="capsule-btn blue sm">Copy CSS</button>
+          </div>
+          <pre id="cssSnippetBox" class="code-box"></pre>
+        </div>
+
+        <div class="export-section">
+          <div class="export-head">
+            <strong>Transparent PNG Maker (Logo / Thumbnail)</strong>
+            <button id="savePngBtn" class="capsule-btn blue sm">Save Transparent PNG</button>
+          </div>
+          <div class="png-controls">
+            <input id="pngTextInput" type="text" placeholder="Type text for PNG..." />
+            <label>Color <input id="pngColor1" type="color" value="#111216" /></label>
+            <label><input id="pngUseGrad" type="checkbox" /> Gradient <input id="pngColor2" type="color" value="#007aff" /></label>
+            <label>Size <input id="pngFontSize" type="range" min="36" max="160" value="88" /></label>
+          </div>
+          <div class="png-stage-wrap">
+            <canvas id="pngCanvas" width="900" height="240"></canvas>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Floating Liquid Glass Notification Toasts -->
+  <!-- 2. Font Pairing Studio Modal (Feature 1) -->
+  <div id="pairingBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-modal wide">
+      <div class="modal-header">
+        <div>
+          <h2>Font Pairing Studio</h2>
+          <p class="subtitle">Compare Heading &amp; Body fonts live (Arabic + English bilingual ready)</p>
+        </div>
+        <button id="pairingCloseBtn" class="glass-circle sm">✕</button>
+      </div>
+      <div class="modal-toolbar">
+        <button id="pairSwapBtn" class="capsule-btn neutral sm">⇅ Swap Fonts</button>
+        <button id="pairPresetArBtn" class="capsule-btn neutral sm">Preset: Cairo + Tajawal</button>
+        <button id="pairPresetBiBtn" class="capsule-btn neutral sm">Preset: Cairo + Inter</button>
+        <button id="pairInstallBothBtn" class="capsule-btn blue sm">Install Both Fonts</button>
+      </div>
+      <div class="pairing-body">
+        <div class="pair-selectors">
+          <div class="pair-slot">
+            <span class="badge ar">Heading Font</span>
+            <strong id="pairHeadingName">Cairo</strong>
+          </div>
+          <div class="pair-slot">
+            <span class="badge">Body Font</span>
+            <strong id="pairBodyName">Inter</strong>
+          </div>
+        </div>
+        <div class="pair-canvas">
+          <div id="pairHeadingEdit" class="pair-heading" contenteditable="true" spellcheck="false">جمال التصميم يبدأ باختيار الخط المناسب — Design Starts With Type</div>
+          <div id="pairBodyEdit" class="pair-text" contenteditable="true" spellcheck="false">Fonti - خطي lets you pair Arabic and English typefaces side-by-side and install them directly to Windows in a single click. جرّب تعديل هذا النص مباشرة لمعاينة التناسق بين العنوان والنص.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Collections Modal (Feature 2) -->
+  <div id="collectionsBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <div>
+          <h2>Collections &amp; Project Packs</h2>
+          <p class="subtitle">Organize favorite fonts and install or pin entire packs in 1 click</p>
+        </div>
+        <button id="collectionsCloseBtn" class="glass-circle sm">✕</button>
+      </div>
+      <div class="modal-toolbar">
+        <input id="newColName" class="glass-input-sm" type="text" placeholder="New collection name (e.g. Branding, YouTube)..." />
+        <button id="createColBtn" class="capsule-btn blue sm">+ Create</button>
+      </div>
+      <div id="collectionsList" class="variants-list"></div>
+    </div>
+  </div>
+
+  <!-- 4. Settings, History, Backup, Cache & Updates Modal (Features 14, 15, 16, 18) -->
+  <div id="settingsBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <div>
+          <h2>History, Backup, Cache &amp; Updates</h2>
+          <p class="subtitle">Fonti - خطي v2.0.0</p>
+        </div>
+        <button id="settingsCloseBtn" class="glass-circle sm">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <div class="glass-pill segmented-control">
+          <button class="set-tab active" data-stab="history">History</button>
+          <button class="set-tab" data-stab="recent">Recently Viewed</button>
+          <button class="set-tab" data-stab="backup">Backup &amp; Cache</button>
+          <button class="set-tab" data-stab="updates">Updates</button>
+        </div>
+      </div>
+
+      <div id="stab-history" class="modal-pane">
+        <div id="historyList" class="variants-list"></div>
+      </div>
+
+      <div id="stab-recent" class="modal-pane hidden">
+        <div id="recentList" class="variants-list"></div>
+      </div>
+
+      <div id="stab-backup" class="modal-pane hidden">
+        <div class="settings-card">
+          <h3>Font Setup Backup &amp; Restore</h3>
+          <p class="subtitle">Save your installed fonts, favorites, and collections to a tiny JSON file for instant restore on any PC.</p>
+          <div class="btn-row">
+            <button id="exportBackupBtn" class="capsule-btn blue sm">Export fonti-backup.json</button>
+            <button id="importBackupBtn" class="capsule-btn neutral sm">Import &amp; Restore</button>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h3>Offline &amp; Preview Cache</h3>
+          <p id="cacheStatsText" class="subtitle">Calculating cache size...</p>
+          <div class="btn-row">
+            <button id="clearCacheBtn" class="capsule-btn danger sm">Clear Offline Cache</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="stab-updates" class="modal-pane hidden">
+        <div class="settings-card">
+          <h3>In-App Update Checker</h3>
+          <p id="updateStatusText" class="subtitle">Current version: v2.0.0</p>
+          <div class="btn-row">
+            <button id="checkUpdatesBtn" class="capsule-btn blue sm">Check GitHub Releases</button>
+            <button id="openReleaseBtn" class="capsule-btn neutral sm hidden">Open Release Page</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Local Dropped Font Preview & Install Modal (Feature 8) -->
+  <div id="localFontBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="localFontTitle">Local Font</h2>
+          <p id="localFontMeta" class="subtitle"></p>
+        </div>
+        <button id="localFontCloseBtn" class="glass-circle sm">✕</button>
+      </div>
+      <div class="pairing-body">
+        <div id="localFontPreview" class="local-preview" contenteditable="true">The quick brown fox — خطي معاينة الخط المحلي ١٢٣٤٥</div>
+        <div class="btn-row">
+          <button id="localFontInstallBtn" class="capsule-btn blue">Install Directly to Windows</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Ctrl+K Liquid Glass Command Palette (Feature 17) -->
+  <div id="cmdBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-modal cmd-modal">
+      <div class="cmd-input-wrap">
+        <input id="cmdInput" type="text" placeholder="Type a font name or command (e.g. Cairo, Dark Mode, Pairing, Backup)..." autocomplete="off" />
+        <span class="badge">ESC</span>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Floating Liquid Glass Toasts -->
   <div id="toastStack" class="toast-stack"></div>
 
+  <script src="features.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

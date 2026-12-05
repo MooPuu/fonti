@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Fonti</AssemblyName>
     <RootNamespace>FontiApp</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>2.0.0</Version>
     <Product>Fonti - خطي</Product>
     <Company>MooPuu</Company>
     <Description>Lightweight English &amp; Arabic Font Previewer &amp; Direct Windows Installer with Liquid Glass UI</Description>

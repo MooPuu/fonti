@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Fonti_Setup_x64</AssemblyName>
     <RootNamespace>FontiSetup</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>2.0.0</Version>
     <Product>Fonti - خطي Setup</Product>
     <Company>MooPuu</Company>
     <Description>Installer for Fonti - خطي (English &amp; Arabic Font Previewer &amp; Installer)</Description>

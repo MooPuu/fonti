@@ -85,7 +85,7 @@ public sealed class SetupForm : Form
 
     public SetupForm()
     {
-        Text = "Fonti - خطي Setup (v1.0.0)";
+        Text = "Fonti - خطي Setup (v2.0.0)";
         ClientSize = new Size(520, 390);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
@@ -303,7 +303,7 @@ public sealed class SetupForm : Form
             using (var key = Registry.CurrentUser.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Fonti"))
             {
                 key?.SetValue("DisplayName", "Fonti - خطي");
-                key?.SetValue("DisplayVersion", "1.0.0");
+                key?.SetValue("DisplayVersion", "2.0.0");
                 key?.SetValue("Publisher", "MooPuu");
                 key?.SetValue("InstallLocation", installDir);
                 key?.SetValue("DisplayIcon", targetExe);
