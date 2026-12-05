@@ -1,6 +1,6 @@
 <div align="center">
 
-<img alt="Fonti - خطي" src="fonti.svg" width="140" />
+<img alt="Fonti - خطي" src="Fonti.svg" width="140" />
 
 # Fonti - خطي
 
